@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Kamu 💌</title>
+<style>
+:root{
+  --bg1:#ffd6e7; --bg2:#ffb3d1; --card:#fff7fa; --ink:#7a2048; --accent:#e83e8c; --soft:#ffe3ee;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg1:#4a1030; --bg2:#2e0a1f; --card:#3d1229; --ink:#ffd9e8; --accent:#ff7ab5; --soft:#5a1b3d; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg1:#4a1030; --bg2:#2e0a1f; --card:#3d1229; --ink:#ffd9e8; --accent:#ff7ab5; --soft:#5a1b3d; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:"Georgia","Times New Roman",serif; color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)); background-color:var(--bg1);
+  overflow-x:hidden; display:flex; align-items:center; justify-content:center; min-height:100%;
+}
+.petal{position:fixed; top:-10%; font-size:24px; pointer-events:none; animation:fall linear infinite; z-index:0; opacity:.9}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.corner{position:fixed; font-size:clamp(48px,14vw,90px); z-index:1; pointer-events:none}
+.c1{top:6px;left:6px}.c2{top:6px;right:6px}.c3{bottom:6px;left:6px}.c4{bottom:6px;right:6px}
+.wrap{position:relative; z-index:2; width:min(92%,440px); text-align:center; padding:24px 0}
+h1{margin:0 0 6px; font-size:1.6rem; font-style:italic}
+.sub{margin:0 0 22px; opacity:.85}
+.btns{display:flex; justify-content:center; gap:16px; margin-top:8px}
+.pick{font:inherit; font-size:1.1rem; border-radius:999px; padding:12px 30px; cursor:pointer; border:2px solid var(--accent)}
+.masuk{background:var(--accent); color:#fff; box-shadow:0 6px 16px rgba(232,62,140,.4); animation:pulse 1.6s ease-in-out infinite}
+.kembali{background:var(--card); color:var(--ink); transition:left .25s ease, top .25s ease}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.hint{min-height:1.5em; margin:18px 0 0; font-style:italic; opacity:.85}
+.env-btn{background:none; border:0; padding:0; cursor:pointer; line-height:0; margin-top:8px; animation:pulse 1.6s ease-in-out infinite; filter:drop-shadow(0 8px 14px rgba(232,62,140,.35))}
+.mailbox{font-size:130px; line-height:1; background:none; border:0; cursor:pointer; margin-top:10px; animation:pulse 1.6s ease-in-out infinite; filter:drop-shadow(0 8px 12px rgba(232,62,140,.35))}
+.card{
+  display:none; background:var(--card); border:3px solid var(--accent); border-radius:22px;
+  padding:26px 22px; box-shadow:0 12px 30px rgba(232,62,140,.3); text-align:left;
+}
+.card.show{display:block; animation:pop .6s ease}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.card .to{font-weight:bold; color:var(--accent); margin:0 0 10px; font-size:1.2rem}
+.card p.msg{white-space:pre-wrap; line-height:1.7; margin:0 0 14px; min-height:6em}
+.card .from{text-align:right; font-style:italic; margin:0}
+.row{display:flex; justify-content:center; gap:8px; margin-top:16px; font-size:26px}
+button.again{margin-top:16px; background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 20px; font:inherit; cursor:pointer}
+</style>
+</head>
+<body>
+<div class="corner c1">🌸</div><div class="corner c2">🌷</div>
+<div class="corner c3">🌹</div><div class="corner c4">🌺</div>
+
+<main class="wrap">
+  <div id="intro">
+    <h1>Ada pesan untukmu 💕</h1>
+    <p class="sub">Silakan pilih ya…</p>
+    <div class="btns">
+      <button class="pick masuk" id="env">Masuk</button>
+      <button class="pick kembali" id="back">Kembali</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div id="intro2" style="display:none">
+    <h1>Ada surat untukmu 💌</h1>
+    <p class="sub">Ketuk suratnya ya…</p>
+    <button class="env-btn" id="env2" aria-label="Buka surat">
+      <svg viewBox="0 0 200 140" width="230" height="161" aria-hidden="true">
+        <rect x="6" y="20" width="188" height="114" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:4"/>
+        <path d="M8 130 L78 70 M192 130 L122 70" style="fill:none;stroke:var(--accent);stroke-width:3;opacity:.6"/>
+        <path d="M8 26 L100 86 L192 26" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round"/>
+        <path d="M100 110 C68 88 72 62 90 64 C96 65 100 70 100 75 C100 70 104 65 110 64 C128 62 132 88 100 110 Z" style="fill:var(--accent)"/>
+      </svg>
+    </button>
+  </div>
+
+  <section class="card" id="card">
+    <p class="to" id="to"></p>
+    <p class="msg" id="msg"></p>
+    <p class="from" id="from"></p>
+    <div class="row">🌸🌷🌹🌺🌻</div>
+    <div style="text-align:center"><button class="again" id="next">Lanjut 💌</button></div>
+  </section>
+
+  <section class="card" id="final">
+    <p class="to">Terima kasih, sayang 💗</p>
+    <p class="msg" id="thanks"></p>
+    <p class="from">— Daffa</p>
+    <div class="row">🌹🌸🌷🌺🌻</div>
+    <div style="text-align:center"><button class="again" id="again">Buka lagi 🌷</button></div>
+  </section>
+</main>
+
+<script>
+// ✏️ GANTI ISI PESAN DI SINI
+var NAMA_PENERIMA = "Sayang";
+var PESAN = "Sayang, aku mungkin bukan cowok paling sempurna, bukan juga orang yang selalu bisa bikin kamu bahagia setiap saat. Tapi satu hal yang harus kamu tahu, aku selalu punya alasan untuk memilih kamu setiap harinya. 💕\n\nAku nggak tahu bagaimana masa depan kita nanti, tapi kalau boleh berharap, aku ingin kamu tetap jadi orang yang aku temui di setiap cerita hidupku. 🌷\n\nTerima kasih sudah hadir, sudah bertahan, dan sudah menjadi bagian terindah dalam hidup aku. Kalau suatu hari kamu merasa kurang dicintai, ingat ya, ada aku yang selalu bersyukur karena Tuhan pernah mempertemukan aku dengan seseorang seistimewa kamu. 💖🌹";
+var NAMA_PENGIRIM = "Daffa";
+var TERIMA_KASIH = "Terima kasih ya sayang, sudah menyempatkan waktumu untuk membuka pesan dariku. Itu berarti banget buat aku. 🥰\n\nSemoga kamu tersenyum setelah membacanya. Aku sayang kamu. 💖🌸";
+
+var FLOWERS = ["🌸","🌷","🌹","🌺","🌼","💮","🌻"];
+function spawn(){
+  for (var i=0;i<22;i++){
+    var s=document.createElement("span");
+    s.className="petal";
+    s.textContent=FLOWERS[i%FLOWERS.length];
+    s.style.left=(Math.random()*100)+"vw";
+    s.style.fontSize=(16+Math.random()*20)+"px";
+    s.style.animationDuration=(7+Math.random()*8)+"s";
+    s.style.animationDelay=(-Math.random()*12)+"s";
+    document.body.appendChild(s);
+  }
+}
+spawn();
+
+var timer=null;
+function typeText(el,text){
+  clearInterval(timer); el.textContent=""; var i=0;
+  timer=setInterval(function(){
+    el.textContent=text.slice(0,++i);
+    if(i>=text.length) clearInterval(timer);
+  },28);
+}
+document.getElementById("env").onclick=function(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("intro2").style.display="block";
+};
+document.getElementById("env2").onclick=function(){
+  document.getElementById("intro2").style.display="none";
+  var c=document.getElementById("card"); c.classList.add("show");
+  document.getElementById("to").textContent="Untuk "+NAMA_PENERIMA+" 💗";
+  document.getElementById("from").textContent="— "+NAMA_PENGIRIM;
+  typeText(document.getElementById("msg"),PESAN);
+};
+var back=document.getElementById("back"), hint=document.getElementById("hint"), n=0;
+var hints=["Eits, tombolnya kabur 🙈","Hehe, coba lagi 😝","Nggak bisa dipencet loh 💕","Pencet Masuk aja ya 🌸"];
+function dodge(e){
+  if(e){e.preventDefault();}
+  var w=window.innerWidth-back.offsetWidth-16, h=window.innerHeight-back.offsetHeight-16;
+  back.style.position="fixed"; back.style.zIndex=5;
+  back.style.left=(8+Math.random()*Math.max(w,0))+"px";
+  back.style.top=(8+Math.random()*Math.max(h,0))+"px";
+  hint.textContent=hints[n++%hints.length];
+}
+["pointerenter","pointerdown","touchstart","click","focus"].forEach(function(t){back.addEventListener(t,dodge,{passive:false});});
+document.getElementById("next").onclick=function(){
+  clearInterval(timer);
+  document.getElementById("card").classList.remove("show");
+  document.getElementById("final").classList.add("show");
+  typeText(document.getElementById("thanks"),TERIMA_KASIH);
+};
+document.getElementById("again").onclick=function(){
+  clearInterval(timer);
+  document.getElementById("card").classList.remove("show");
+  document.getElementById("final").classList.remove("show");
+  document.getElementById("intro").style.display="block";
+};
+</script>
+</body>
+</html>
